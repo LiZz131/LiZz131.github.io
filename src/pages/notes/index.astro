@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import { publishedNotes } from '../../lib/collections';
+import { readingStats } from '../../lib/reading';
+
+const notes = await publishedNotes();
+---
+
+<Base title="Notes" lang="zh-CN">
+	<main>
+		<h1 class="page-title">Notes</h1>
+		<ul class="entry-list">
+			{
+				notes.map((note) => {
+					const stats = readingStats(note.body ?? '');
+					return (
+						<li>
+							<a href={`/notes/${note.id}/`}>
+								<span class="entry-title">{note.data.title}</span>
+								<PostMeta
+									date={note.data.date}
+									tags={note.data.tags}
+									charsLabel={stats.charsLabel}
+									minutesLabel={stats.minutesLabel}
+								/>
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</main>
+</Base>

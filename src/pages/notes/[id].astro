@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import Comments from '../../components/Comments.astro';
+import { publishedNotes } from '../../lib/collections';
+import { readingStats } from '../../lib/reading';
+
+export async function getStaticPaths() {
+	const notes = await publishedNotes();
+	return notes.map((note) => ({
+		params: { id: note.id },
+		props: { note },
+	}));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const stats = readingStats(note.body ?? '');
+---
+
+<Base title={note.data.title} lang="zh-CN">
+	<article>
+		<header class="note-header">
+			<h1>{note.data.title}</h1>
+			<PostMeta
+				date={note.data.date}
+				updated={note.data.updated}
+				tags={note.data.tags}
+				charsLabel={stats.charsLabel}
+				minutesLabel={stats.minutesLabel}
+				views
+			/>
+		</header>
+		<div class="prose">
+			<Content />
+		</div>
+		<Comments />
+	</article>
+	<script is:inline async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</Base>

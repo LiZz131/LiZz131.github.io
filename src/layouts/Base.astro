@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import CodeCopy from '../components/CodeCopy.astro';
+import Mermaid from '../components/Mermaid.astro';
+import { site } from '../site';
+
+interface Props {
+	title?: string;
+	description?: string;
+	lang?: string;
+	home?: boolean;
+}
+
+const { title, description = site.description, lang = 'en', home = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.nameEn}` : site.title;
+---
+
+<!doctype html>
+<html lang={lang} class:list={[home && 'home']}>
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<title>{fullTitle}</title>
+	</head>
+	<body>
+		<Nav />
+		<div class="wrap">
+			<slot />
+		</div>
+		<CodeCopy />
+		<Mermaid />
+	</body>
+</html>

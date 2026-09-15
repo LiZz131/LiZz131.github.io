@@ -1,0 +1,31 @@
+---
+import { site } from "../site";
+
+interface Props {
+	heading?: string;
+}
+
+const { heading = "评论" } = Astro.props;
+const repo = site.utterancesRepo;
+---
+
+<section class="comments">
+	<h2>{heading}</h2>
+	<div class="comments-host" data-repo={repo}></div>
+</section>
+
+<script>
+	const host = document.querySelector(".comments-host");
+	if (host instanceof HTMLElement && !host.dataset.loaded) {
+		host.dataset.loaded = "true";
+		const script = document.createElement("script");
+		script.src = "https://utteranc.es/client.js";
+		script.async = true;
+		script.crossOrigin = "anonymous";
+		script.setAttribute("repo", host.dataset.repo ?? "");
+		script.setAttribute("issue-term", "pathname");
+		script.setAttribute("label", "comment");
+		script.setAttribute("theme", "github-light");
+		host.append(script);
+	}
+</script>
