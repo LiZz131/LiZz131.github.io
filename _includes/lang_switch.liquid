@@ -1,0 +1,7 @@
+{%- assign zh = site.posts | where: "ref", include.ref | first -%}
+{%- assign en = site.en | where: "ref", include.ref | first -%}
+<p class="lang-switch">
+  {%- if include.current == "zh" %} <strong>中文</strong> | <a href="{{ en.url | relative_url }}" lang="en">English</a>
+  {%- else %} <a href="{{ zh.url | relative_url }}" lang="zh">中文</a> | <strong>English</strong>
+  {%- endif %}
+</p>

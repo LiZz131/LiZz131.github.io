@@ -1,27 +1,20 @@
-# build output
-dist/
-# generated types
-.astro/
+# Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+vendor/
 
-# dependencies
+# local toolchain (gems, caches, temp)
+.local/
+
+# leftovers from the previous Astro site
+dist/
+.astro/
 node_modules/
 
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-
-# environment variables
 .env
-.env.production
-
-# macOS-specific files
 .DS_Store
-
-# jetbrains setting folder
 .idea/
-
-# windows
 Thumbs.db

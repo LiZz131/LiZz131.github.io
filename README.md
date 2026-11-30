@@ -1,42 +1,44 @@
 # Bingzhuo Li
 
-Personal site: English calling card at `/`, Chinese notes at `/notes/`. Built with Astro. Live at https://lizz131.github.io.
+学术个人主页，基于 [al-folio](https://github.com/alshedivat/al-folio) v1.2。线上地址：https://lizz131.github.io
 
-## Write
+## 内容在哪里改
 
-- Notes: `src/content/notes/*.md`
-- Essays: `src/content/essays/*.md` (the Essays nav appears only after the first one)
+| 内容 | 文件 |
+|---|---|
+| 首页简介 | `_pages/about.md` |
+| 联系方式 | `_data/socials.yml` |
+| 博客文章（中文） | `_posts/YYYY-MM-DD-title.md` |
+| 博客文章（英文） | `_en/title.md` |
+| 照片 | `assets/img/prof_pic.jpg`，并在 `about.md` 打开 `profile` |
+| 动态 | `_news/`，并在 `about.md` 打开 `announcements` |
+| 论文 | `_bibliography/papers.bib`（`selected = {true}` 的会显示在首页） |
+| 项目 | `_projects/`，另需加 `_pages/projects.md` |
+| 站点配置 | `_config.yml` |
 
-Front matter:
+## 双语文章
 
-```yaml
----
-title: Title
-date: 2026-09-15
-tags: []
-draft: false
----
+中英两版用同一个 `ref` 配对。两个文件的 front matter 都写 `ref: my-post`（英文版另加 `lang: en` 和 `date`），正文第一行写：
+
+```liquid
+{% include lang_switch.liquid ref="my-post" current="zh" %}
 ```
 
-Do not put application / admission / advisor / lab information anywhere in this repository.
+英文版把 `current` 改为 `"en"`。只有中文版时不要加这一行。
 
-## Comments (Utterances)
+列表页分语言：`/blog/` 是英文列表（导航默认进这里），`/blog/zh/` 是中文列表。列表以 `_posts` 为准，没有英文版的文章在英文列表里标注 (in Chinese)；只写英文版不会出现在列表里。
 
-Notes and essays use [Utterances](https://utteranc.es/): visitors sign in with GitHub and comments are stored as issues on `LiZz131/LiZz131.github.io`.
+## 本地预览
 
-One-time setup after the repo is public:
+需要 Ruby 和 Bundler。依赖和缓存都装在本目录的 `.local\`。
 
-1. Repo → **Settings → General → Features → Issues**
-2. Install [utterances](https://github.com/apps/utterances) on that repo
-3. Allow it to create issues labeled `comment`
-
-Until this is done, the comment box will show an installation error.
-
-## Run
-
-```sh
-npm install
-npm run dev
+```powershell
+.\serve.ps1        # http://localhost:4000
+.\serve.ps1 build  # 只构建到 _site\
 ```
 
-`npm run build` writes to `dist/`. GitHub Actions deploys `main` to GitHub Pages. In the repo: **Settings → Pages → Source → GitHub Actions**.
+推送 `main` 后由 GitHub Actions 构建并部署到 GitHub Pages。
+
+## 公开内容的原则
+
+仓库和网站都是公开的。导师、实验室、研究经历可以写，前提是相关人同意；未公开的研究结果、在投论文细节和申请材料草稿不放进仓库。
