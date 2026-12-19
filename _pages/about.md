@@ -21,6 +21,9 @@ latest_posts:
 ---
 
 <style>
+  /* 首页底部的社交图标（主题默认 4rem） */
+  .social .contact-icons { font-size: 1.6rem; }
+  .social .contact-icons a img, .social .contact-icons a svg { width: 1.6rem; height: 1.6rem; margin-bottom: 0; }
   /* 照片大小（只影响首页）：桌面端占正文宽度的百分比，手机端的最大宽度 */
   .post .profile { width: 100%; max-width: 180px; }
   @media (min-width: 576px) {
